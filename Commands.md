@@ -1,7 +1,11 @@
 ### VER
-Requests the server versions (can also be sent to broadcast address, all clients must reply):
+Requests the node description and version (can also be sent to broadcast address, all nodes must reply):
 * Request: `VER`
-* Reply: 
+* Reply: `VER <node_name> <node_version>`
+* Example:
+
+        <-- VER
+        --> VER Outdoor-1 20160202
 
 ### QRY
 Request a list of all transducers on a node.
