@@ -8,7 +8,7 @@ Requests the node description and version (can also be sent to broadcast address
         --> VER Outdoor-1 20160202
 
 ### QRY
-Request a list of all transducers on a node.
+List all transducers on a node:
 * Request: `QRY`
 * Reply: `QRY <name> <type> <stereotype> <description>|...`
 * Example:
