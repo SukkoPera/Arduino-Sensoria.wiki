@@ -17,7 +17,11 @@ Sensoria is based on _transducers_, which can either be _sensors_ or _actuators_
   * Humidity
   * Barometric Pressure
   * Light (Visible and/or Infrared)
+  * Wind
+  * Rain
 
 * Actuators:
   * Relays (turn things on/off)
   * LCD Displays (show what is going on)
+
+So, for instance, with Sensoria you can easily (and cheaply!) make a wireless sensor to put outdoors, which measures the wind intensity. A second indoor Sensoria node can easily read the first one and retract your curtains whenever the wind exceeds a preset intensity.
