@@ -1,4 +1,4 @@
-Sensoria is a protocol based on the exchange of single lines of text between a client and a server.
+Sensoria is a simple protocol based on the exchange of single lines of text between a client and a server.
 
 The general usage pattern consists in a client sending a server a single-line text message containing a command. The server evaluates the command and replies with a single-line text reply.
 
@@ -105,3 +105,11 @@ Clear all notification requests.
 
         <-- NCL
         --> NCL OK
+
+### Server -> Client
+#### NOT
+Notification.
+#### HLO
+Server advertisement.
+
+**Not yet implemented**
