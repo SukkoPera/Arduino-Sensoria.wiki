@@ -4,6 +4,8 @@ The general usage pattern consists in a client sending a server a single-line te
 
 Commands consist in 3-letter words. Commands MUST be in upper case, but clients SHOULD be able to interpret commands in a case-insensitive manner.
 
+All lines MUST be terminated with a single `CR` character.
+
 ## General command format
 * Command:
 
