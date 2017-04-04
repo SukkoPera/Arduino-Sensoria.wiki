@@ -1,26 +1,55 @@
-### HLO
-Requests node information (can also be sent to broadcast address, all nodes must reply):
+Sensoria is a protocol based on the exchange of single lines of text between a client and a server.
+
+The general usage pattern consists in a client sending a server a single-line text message containing a command. The server evaluates the command and replies with a single-line text reply.
+
+Commands consist in 3-letter words. Commands MUST be in upper case, but clients SHOULD be able to interpret commands in a case-insensitive manner.
+
+## General command format
+* Command:
+
+        <command> [args]
+
+* Invalid command reply:
+
+        ERR [reason]
+
+  This reply MUST be sent when the server does not understand the command at all, for instance then an unsupported command is sent. If `reason` is not specified, it is assumed to be *Invalid command*.
+
+* Successful command reply:
+
+        <command> OK [args]
+
+  This reply MUST be sent when the server has evaluated a command correctly.
+
+* Failure command reply:
+
+        <command> ERR [reason]
+
+  This reply MUST be sent when the server has encountered an error during the evaluation of a command and the command overall failed. A detailed failure reason can be provided in the reply.
+
+## Supported commands
+### Client -> Server
+#### HLO
+Request node information, i.e.: name and transducer list. This command can also be sent to broadcast address, all servers must reply in this case.
 * Request: `HLO`
-* Reply: `HLO <node_name> (<type> <stereotype> <description>)|...`
+* Reply: `HLO <node_name> (<name> <type> <stereotype> <description>)|...`
 * Example:
 
         <-- HLO
         --> HLO Outdoor-1 OT S WD Outdoor Temperature|OH S WD Outdoor Humidity|OP S WD Outdoor Pressure
 
-### QRY
-Request details of a specific transducer:
-* Request: `QRY <name>`
+#### QRY
+Request details of a specific transducer.
+* Request: `QRY <transducer_name>`
 * Reply: `QRY <name>|<type>|<stereotype>|<description>|<version>`
 * Example:
 
         <-- QRY OT
         --> QRY OT|S|WD|Outdoor Temperature|20160125
 
-### REA
-Reads a transducer:
-* Request: `REA <name>`
-* Successful Reply: `REA OK <value>`
-* Failure Reply: `REA ERR [reason]`
+#### REA
+Read a transducer.
+* Request: `REA <transducer_name>`
 * Examples:
 
         <-- REA OH
@@ -30,11 +59,9 @@ Reads a transducer:
         --> REA ERR No such transducer: TT
 
 
-### WRI
-Writes to an actuator (Sensors cannot be written to)
-* Request: `WRI <name> <value>`
-* Successful Reply: `WRI OK`
-* Failure Reply: `WRI ERR [reason]`
+#### WRI
+Write to an actuator. Sensors cannot be written to.
+* Request: `WRI <transducer_name> <value>`
 * Examples:
 
         <-- WRI RH ON
@@ -43,5 +70,36 @@ Writes to an actuator (Sensors cannot be written to)
         <-- WRI RB OFF
         --> WRI ERR No such transducer: TT
 
-### CFG (Not yet implemented)
-Configures a setting on a transducer
+#### CFG
+Configure a setting on a transducer.
+
+**Not yet implemented**
+
+#### NRQ
+Issue a Notification Request.
+* Request: `NRQ <transducer_name> <notification_type> [args]`
+
+  `notification_type` can either be `PRD` for periodic notifications or `CHA` in order to be notified when the specified transducer changes value. In the former case, `args` MUST be an integer, representing the desired interval in seconds between notifications.
+* Examples:
+
+        <-- NRQ OT CHA
+        --> NRQ OK
+
+        <-- NRQ OT PRD 60
+        --> NRQ OK
+
+#### NDL
+Delete a Notification Request.
+* Request: `NDL <transducer_name>`
+* Examples:
+
+        <-- NDL OT
+        --> NDL OK
+
+#### NCL
+Clear all notification requests.
+* Request: `NCL`
+* Examples:
+
+        <-- NCL
+        --> NCL OK
