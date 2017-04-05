@@ -70,7 +70,7 @@ Write to an actuator. Sensors cannot be written to.
         --> WRI OK
 
         <-- WRI RB OFF
-        --> WRI ERR No such transducer: TT
+        --> WRI ERR No such transducer: RB
 
 #### CFG
 Configure a setting on a transducer.
