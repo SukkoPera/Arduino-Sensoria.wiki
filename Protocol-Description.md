@@ -32,13 +32,13 @@ All lines MUST be terminated with a single `CR` character.
 ## Supported commands
 ### Client -> Server
 #### HLO
-Request node information, i.e.: name and transducer list. This command can also be sent to broadcast address, all servers must reply in this case.
+Request node information, i.e.: name and transducer list. This command can also be sent to the broadcast address, all servers must reply in this case.
 * Request: `HLO`
 * Reply: `HLO <node_name> (<name> <type> <stereotype> <description>)|...`
 * Example:
 
         <-- HLO
-        --> HLO Outdoor-1 OT S WD Outdoor Temperature|OH S WD Outdoor Humidity|OP S WD Outdoor Pressure
+        --> HLO Outdoor-1 OT S WD|OH S WD|OP S WD
 
 #### QRY
 Request details of a specific transducer.
