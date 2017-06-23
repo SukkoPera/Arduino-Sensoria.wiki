@@ -34,7 +34,7 @@ All lines MUST be terminated with a single `CR` character.
 #### HLO
 Request node information, i.e.: name and transducer list. This command can also be sent to the broadcast address, all servers must reply in this case.
 * Request: `HLO`
-* Reply: `HLO <node_name> (<name> <type> <stereotype> <description>)|...`
+* Reply: `HLO <node_name> (<name> <type> <stereotype>)|...`
 * Example:
 
         <-- HLO
