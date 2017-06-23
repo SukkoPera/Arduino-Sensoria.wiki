@@ -15,7 +15,7 @@ All lines MUST be terminated with a single `CR` character.
 
         ERR [reason]
 
-  This reply MUST be sent when the server does not understand the command at all, for instance then an unsupported command is sent. If `reason` is not specified, it is assumed to be *Invalid command*.
+  This reply MUST be sent when the server does not understand the command at all, for instance when an unsupported command is sent. If `reason` is not specified, it is assumed to be *Unsupported command*.
 
 * Successful command reply:
 
@@ -27,7 +27,7 @@ All lines MUST be terminated with a single `CR` character.
 
         <command> ERR [reason]
 
-  This reply MUST be sent when the server has encountered an error during the evaluation of a command and the command overall failed. A detailed failure reason can be provided in the reply.
+  This reply MUST be sent when the server has correctly recognized a command but it has encountered an error during the evaluation of the command, which overall failed. A detailed failure reason can be provided in the reply (e.g.: *Invalid parameters*, *Sensor error*, etc...).
 
 ## Supported commands
 ### Client -> Server
