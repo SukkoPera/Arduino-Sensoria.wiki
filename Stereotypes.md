@@ -7,7 +7,9 @@ The following stereotypes are currently defined:
 
 ### WD - Weather Data
 
-Data encoded with the WD stereotype contains ore or more sections of the format:
+The WD stereotype carries various weather-related data.
+
+Data encoded with the WD stereotype contains one or more sections of the format:
 
 ```<label>:<value>```
 
@@ -23,9 +25,37 @@ If more than one section is present, every section MUST be separated by a single
 | LX    | Illuminance [lux]                               |
 | LU    | Illuminance [0 (total dark) - 1023 (max light)] |
 
+Labels MUST be all upper-case.
 
-### RD - Relay Data
+### RD - Device status
 
-### CR - Controlled Relay Data
+The RD stereotype provides status information of a relay or simple device.
 
-### MD - Motion Detection Data
+Data encoded with the RD stereotype is a single string according to the following table:
+
+| String | Meaning                 |
+|--------|-------------------------|
+| ON     | Device is on            |
+| OFF    | Device is off           |
+| UNK    | Device state is unknown |
+
+The string MUST be all upper-case.
+
+### CR - Controlled Relay Status
+
+The CR stereotype provides status information of a relay or simple device that can either be controlled automatically or manually.
+
+Data encoded with the CR stereotype contains exactly two sections of the format:
+
+```<label>:<value>```
+
+The two sections MUST be separated by a single space character. The following sections are currently defined:
+
+| Label | Value                                                  |
+|-------|--------------------------------------------------------|
+| S     | Device status: ON or OFF                               |
+| C     | Control Mode: AUT (for Automatic) or  MAN (for Manual) |
+
+Labels and values MUST be all upper-case. The two sections can appear in any order, but S SHOULD come first.
+
+### MD - Motion Detection Status
