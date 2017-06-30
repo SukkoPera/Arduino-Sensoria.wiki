@@ -1,5 +1,7 @@
 Stereotypes describe how to interpret data that is read from a transducer or written to it.
 
+Since sensoria is a text-based protocol, all data that is sent and received must be encoded to or decoded from text form. Stereotype describe exactly how this is done.
+
 Stereotypes are identified by a two-character code which is reported together with each transducer in the HLO/QRY command replies.
 
 ## Known Stereotypes
