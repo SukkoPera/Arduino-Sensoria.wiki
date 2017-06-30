@@ -59,3 +59,14 @@ The two sections MUST be separated by a single space character. The following se
 Labels and values MUST be all upper-case. The two sections can appear in any order, but S SHOULD come first.
 
 ### MD - Motion Detection Status
+
+The MD stereotype provides status information of a motion-detecting device. Transducers using this stereotype will usually be sensors providing change notifications.
+
+Data encoded with the MD stereotype is a single string according to the following table:
+
+| String    | Meaning            |
+|-----------|--------------------|
+| MOTION    | Motion detected    |
+| NO_MOTION | No motion detected |
+
+The string MUST be all upper-case.
