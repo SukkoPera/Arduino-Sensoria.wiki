@@ -1,17 +1,17 @@
 Stereotypes describe how to interpret data that is read from a transducer or written to it.
 
-Since sensoria is a text-based protocol, all data that is sent and received must be encoded to or decoded from text form. Stereotype describe exactly how this is done.
+Since Sensoria is a text-based protocol, all data that is sent and received must be encoded to or decoded from text form. Stereotype describe exactly how this is done.
 
-Stereotypes are identified by a two-character code which is reported together with each transducer in the HLO/QRY command replies.
+Stereotypes are identified by a two-character code which is reported together with each transducer in the `HLO`/`QRY` command replies.
 
 ## Known Stereotypes
 The following stereotypes are currently defined:
 
 ### WD - Weather Data
 
-The WD stereotype carries various weather-related data.
+The `WD` stereotype carries various weather-related data.
 
-Data encoded with the WD stereotype contains one or more sections of the format:
+Data encoded with the `WD` stereotype contains one or more sections of the format:
 
 ```<label>:<value>```
 
@@ -31,9 +31,9 @@ Labels MUST be all upper-case.
 
 ### RD - Device status
 
-The RD stereotype provides status information of a relay or simple device.
+The `RD` stereotype provides status information of a relay or simple device.
 
-Data encoded with the RD stereotype is a single string according to the following table:
+Data encoded with the `RD` stereotype is a single string according to the following table:
 
 | String | Meaning                 |
 |--------|-------------------------|
@@ -45,26 +45,26 @@ The string MUST be all upper-case.
 
 ### CR - Controlled Relay Status
 
-The CR stereotype provides status information of a relay or simple device that can either be controlled automatically or manually.
+The `CR` stereotype provides status information of a relay or simple device that can either be controlled automatically or manually.
 
-Data encoded with the CR stereotype contains exactly two sections of the format:
+Data encoded with the `CR` stereotype contains exactly two sections of the format:
 
 ```<label>:<value>```
 
-The two sections MUST be separated by a single space character. The following sections are currently defined:
+The two sections MUST be separated by a single space character. The two sections are defined as follows:
 
-| Label | Value                                                  |
-|-------|--------------------------------------------------------|
-| S     | Device status: ON or OFF                               |
-| C     | Control Mode: AUT (for Automatic) or  MAN (for Manual) |
+| Label | Meaning       | Values                               |
+|-------|---------------|--------------------------------------|
+| S     | Device Status | ON: Device is on<br/>OFF: Device is off                               |
+| C     | Control Mode  | AUT: Device is under automatic control<br/>MAN: Device is under manual control |
 
-Labels and values MUST be all upper-case. The two sections can appear in any order, but S SHOULD come first.
+Labels and values MUST be all upper-case. The two sections can appear in any order, but `S` SHOULD come first.
 
 ### MD - Motion Detection Status
 
-The MD stereotype provides status information of a motion-detecting device. Transducers using this stereotype will usually be sensors providing change notifications.
+The `MD` stereotype provides status information of a motion-detecting device. Transducers using this stereotype will usually be sensors providing change notifications.
 
-Data encoded with the MD stereotype is a single string according to the following table:
+Data encoded with the `MD` stereotype is a single string according to the following table:
 
 | String    | Meaning            |
 |-----------|--------------------|
