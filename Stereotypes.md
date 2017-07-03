@@ -19,7 +19,7 @@ If more than one section is present, every section MUST be separated by a single
 
 | Label | Value                                           |
 |-------|-------------------------------------------------|
-| `T`     | Temperature [degrees Celsius]                   |
+| T     | Temperature [degrees Celsius]                   |
 | H     | Relative Humidity [percentage]                  |
 | LP    | Local Pressure [mbar]                           |
 | SP    | Sea-Level Pressure [mbar]                       |
