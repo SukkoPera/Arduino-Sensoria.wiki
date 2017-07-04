@@ -52,6 +52,7 @@ Request details of a specific transducer.
 #### REA
 Read a transducer.
 * Request: `REA <transducer_name>`
+* Reply: `REA OK <data>`
 * Examples:
 
         <-- REA OH
@@ -60,17 +61,20 @@ Read a transducer.
         <-- REA TT
         --> REA ERR No such transducer: TT
 
+Data reported in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the transducer conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
 
 #### WRI
 Write to an actuator. Sensors cannot be written to.
-* Request: `WRI <transducer_name> <value>`
+* Request: `WRI <actuator_name> <value>`
 * Examples:
 
         <-- WRI RH ON
         --> WRI OK
 
         <-- WRI RB OFF
-        --> WRI ERR No such transducer: RB
+        --> WRI ERR No such actuator: RB
+
+Data provided in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the actuator conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
 
 #### CFG
 Configure a setting on a transducer.
@@ -92,10 +96,10 @@ Issue a Notification Request.
 
 #### NDL
 Delete a Notification Request.
-* Request: `NDL <transducer_name>`
+* Request: `NDL <transducer_name> <notification_type>`
 * Examples:
 
-        <-- NDL OT
+        <-- NDL OT CHA
         --> NDL OK
 
 #### NCL
