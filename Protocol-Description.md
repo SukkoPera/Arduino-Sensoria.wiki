@@ -2,7 +2,7 @@ Sensoria is a simple protocol based on the exchange of single lines of text betw
 
 The general usage pattern consists in a client sending a server a single-line text message containing a command. The server evaluates the command and replies with a single-line text reply.
 
-Commands consist in 3-letter words. Commands MUST be in upper case, but clients SHOULD be able to interpret commands in a case-insensitive manner.
+Commands consist of 3-letter words. Commands MUST be in upper case, but clients SHOULD be able to interpret commands in a case-insensitive manner.
 
 All lines MUST be terminated with a single `CR` character.
 
