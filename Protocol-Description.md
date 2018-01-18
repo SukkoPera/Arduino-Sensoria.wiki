@@ -34,13 +34,14 @@ All lines MUST be terminated with a single `CR` character.
 #### HLO
 Request node information, i.e.: name and transducer list. This command can also be sent to the broadcast address, all servers must reply in this case.
 * Request: `HLO`
-* Reply: `HLO <node_name> (<name> <type> <stereotype>)|...`
+* Reply: `HLO <node_name> (<name> <type> <stereotype> <description>)|...`
 * Example:
 
         <-- HLO
         --> HLO Outdoor-1 OT S WD|OH S WD|OP S WD
 
-#### QRY
+@deprecated!
+#### QRY 
 Request details of a specific transducer.
 * Request: `QRY <transducer_name>`
 * Reply: `QRY <name>|<type>|<stereotype>|<description>|<version>`
@@ -52,14 +53,14 @@ Request details of a specific transducer.
 #### REA
 Read a transducer.
 * Request: `REA <transducer_name>`
-* Reply: `REA OK <data>`
+* Reply: `REA <transducer_name> <data>`
 * Examples:
 
         <-- REA OH
-        --> REA OK T:11.00 H:40.00
+        --> REA OH T:11.00 H:40.00
 
         <-- REA TT
-        --> REA ERR No such transducer: TT
+        --> REA TT ERR No such transducer: TT
 
 Data reported in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the transducer conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
 
@@ -69,10 +70,10 @@ Write to an actuator. Sensors cannot be written to.
 * Examples:
 
         <-- WRI RH ON
-        --> WRI OK
+        --> WRI RH OK
 
         <-- WRI RB OFF
-        --> WRI ERR No such actuator: RB
+        --> WRI RB ERR No such actuator: RB
 
 Data provided in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the actuator conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
 
