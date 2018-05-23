@@ -67,13 +67,14 @@ Data reported in the reply MUST be formatted according to the [[stereotype|Stere
 #### WRI
 Write to an actuator. Sensors cannot be written to.
 * Request: `WRI <actuator_name> <value>`
+* Reply: `WRI (OK|ERR [reason])`
 * Examples:
 
         <-- WRI RH ON
-        --> WRI RH OK
+        --> WRI OK
 
         <-- WRI RB OFF
-        --> WRI RB ERR No such actuator: RB
+        --> WRI ERR No such actuator: RB
 
 Data provided in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the actuator conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
 
