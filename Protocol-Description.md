@@ -23,7 +23,7 @@ All lines MUST be terminated with a single `CR` character.
 
   This reply MUST be sent when the server has evaluated a command correctly.
 
-* Failure command reply:
+* Failed command reply:
 
         <command> ERR [reason]
 
@@ -34,13 +34,14 @@ All lines MUST be terminated with a single `CR` character.
 #### HLO
 Request node information, i.e.: name and transducer list. This command can also be sent to the broadcast address, all servers must reply in this case.
 * Request: `HLO`
-* Reply: `HLO <node_name> (<name> <type> <stereotype> <description>)|...`
+* Reply: `HLO <node_name> <protocol_version> (<name> <type> <stereotype> <description>)|...`
 * Example:
 
         <-- HLO
-        --> HLO Outdoor-1 OT S WD|OH S WD|OP S WD
+        --> HLO Outdoor-1 1 OT S WD|OH S WD|OP S WD
 
-@deprecated!
+`protocol_version` is a number optionally followed by capital letters stating the protocol version and options the node is speaking. The only defined protocol version is 1, at the moment. No options are defined yet.
+
 #### QRY 
 Request details of a specific transducer.
 * Request: `QRY <transducer_name>`
@@ -50,23 +51,25 @@ Request details of a specific transducer.
         <-- QRY OT
         --> QRY OT|S|WD|Outdoor Temperature|20160125
 
+This command is deprecated and will not be supported in future releases.
+
 #### REA
 Read a transducer.
 * Request: `REA <transducer_name>`
-* Reply: `REA <transducer_name> <data>`
+* Reply: `REA (OK <data>|ERR [reason])`
 * Examples:
 
         <-- REA OH
-        --> REA OH T:11.00 H:40.00
+        --> REA OK T:11.00 H:40.00
 
         <-- REA TT
-        --> REA TT ERR No such transducer: TT
+        --> REA ERR No such transducer: TT
 
 Data reported in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the transducer conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
 
 #### WRI
 Write to an actuator. Sensors cannot be written to.
-* Request: `WRI <actuator_name> <value>`
+* Request: `WRI <actuator_name> <data>`
 * Reply: `WRI (OK|ERR [reason])`
 * Examples:
 
