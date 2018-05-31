@@ -53,7 +53,7 @@ Request details of a specific transducer.
         <-- QRY OT
         --> QRY OT|S|WD|Outdoor Temperature|20160125
 
-This command is deprecated and will not be supported in future releases. See `HLO` for a description of fields. `version` is the transducer version, which will be no longer supported in the future.
+This command is **deprecated** and will not be supported in future releases. See `HLO` for a description of fields. `version` is the transducer version, which will be no longer supported in the future.
 
 #### REA
 Read a transducer.
