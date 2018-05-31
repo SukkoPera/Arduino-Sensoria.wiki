@@ -34,13 +34,15 @@ All lines MUST be terminated with a single `CR` character.
 #### HLO
 Request node information, i.e.: name and transducer list. This command can also be sent to the broadcast address, all servers must reply in this case.
 * Request: `HLO`
-* Reply: `HLO <node_name> <protocol_version> (<name> <type> <stereotype> <description>)|...`
+* Reply: `HLO <node_name> <protocol_version> (<name> <type> <stereotype> [description])|...`
 * Example:
 
         <-- HLO
         --> HLO Outdoor-1 1 OT S WD|OH S WD|OP S WD
 
 `protocol_version` is a number optionally followed by capital letters stating the protocol version and options the node is speaking. The only defined protocol version is 1, at the moment. No options are defined yet.
+
+A list of transducers follows the protocol version. For every transducer, its name, type and stereotype are reported, following by an optional description. `name` is an alphanumeric string composed of two characters, case-insensitive. `type` is either `S` for sensors or `A` for actuators. `stereotype` follows the same rules as `name`. `description` is optional and can contain spaces. None of these fields can contain the pipe character `|`, which is used to separate data for different transducers.
 
 #### QRY 
 Request details of a specific transducer.
@@ -51,7 +53,7 @@ Request details of a specific transducer.
         <-- QRY OT
         --> QRY OT|S|WD|Outdoor Temperature|20160125
 
-This command is deprecated and will not be supported in future releases.
+This command is deprecated and will not be supported in future releases. See `HLO` for a description of fields. `version` is the transducer version, which will be no longer supported in the future.
 
 #### REA
 Read a transducer.
