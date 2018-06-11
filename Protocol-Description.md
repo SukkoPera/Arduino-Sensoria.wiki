@@ -44,6 +44,8 @@ Request node information, i.e.: name and transducer list. This command can also 
 
 A list of transducers follows the protocol version. For every transducer, its name, type and stereotype are reported, following by an optional description. `name` is an alphanumeric string composed of two characters, case-insensitive. `type` is either `S` for sensors or `A` for actuators. `stereotype` follows the same rules as `name`. `description` is optional and can contain spaces. None of these fields can contain the pipe character `|`, which is used to separate data for different transducers.
 
+Note that this command does not follow the general rules, as neither `OK` nor `ERR` are specified in the reply. This is because this command cannot fail and is always successful.
+
 #### REA
 Read a transducer.
 * Request: `REA <transducer_name>`
