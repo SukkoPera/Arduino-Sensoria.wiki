@@ -72,7 +72,7 @@ Write to an actuator. Sensors cannot be written to.
         <-- WRI RB OFF
         --> WRI ERR No such actuator
 
-In case of a positive reply, data representing the new actuator state MAY be included in the reply, to save the client from issuing a read. If present, data provided in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the actuator conforms to, which is reported in the reply to the `HLO` command.
+In case of a positive reply, data representing the new actuator state MAY be included in the reply, to save the client from issuing a read. If present, such data MUST be formatted according to the [[stereotype|Stereotypes]] the actuator conforms to, which is reported in the reply to the `HLO` command.
 
 #### CFG
 Configure a setting on a transducer.
