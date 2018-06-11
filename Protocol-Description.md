@@ -92,6 +92,8 @@ Issue a Notification Request.
         <-- NRQ OT PRD 60
         --> NRQ OK
 
+This command is optional and, if supported, the `NDL` command MUST be supported as well.
+
 #### NDL
 Delete a Notification Request.
 * Request: `NDL <transducer_name> <notification_type>`
@@ -107,6 +109,8 @@ This command also supports a special form:
 
 This deletes all notification requests that were issued from the client sending the command. Useful on application close, for instance.
 
+This command is optional and, if supported, the `NRQ` command MUST be supported as well.
+
 #### NCL
 Clear all notification requests.
 * Request: `NCL`
@@ -117,9 +121,42 @@ Clear all notification requests.
 
 This deletes all notification requests that were issued from all clients. It is a sort of emergency command, not meant to be used in ordinary functioning.
 
+This command is optional.
+
+#### RST
+Reset the server.
+* Request: `RST`
+* Examples:
+
+        <-- RST
+        --> RST OK
+
+This makes the server perform a self-reset and return to normal operation.
+
+This command is optional.
+
+#### DIE
+Shutdown server.
+* Request: `DIE`
+* Examples:
+
+        <-- DIE
+        --> DIE OK
+
+This makes the server perform a shutdown and stop responding to client requests until it is manually restarted.
+
+This command is optional.
+
 ### Server -> Client
 #### NOT
 Notification.
+* Syntax: `NOT <data>`
+* Examples:
+
+        --> NOT T:11.00 H:40.00
+
+Notifications report data upon verification of the conditions specified in the Notification Requests (i.e.: periodically or on change). Data MUST be formatted according to the [[stereotype|Stereotypes]] the transducer conforms to, which is reported in the reply to the `HLO` command.
+
 #### HLO
 Server advertisement.
 
