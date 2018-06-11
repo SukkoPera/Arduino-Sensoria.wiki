@@ -83,7 +83,7 @@ Configure a setting on a transducer.
 Issue a Notification Request.
 * Request: `NRQ <transducer_name> <notification_type> [args]`
 
-  `notification_type` can either be `PRD` for periodic notifications or `CHA` in order to be notified when the specified transducer changes value. In the former case, `args` MUST be an integer, representing the desired interval in seconds between notifications.
+  `notification_type` can either be `PRD` for periodic notifications or `CHA` in order to be notified when the specified transducer changes value (what this means exactly is defined in the [[stereotype|Stereotypes]] the transducer conforms to). In the former case, `args` MUST be an integer, representing the desired interval in seconds between notifications.
 * Examples:
 
         <-- NRQ OT CHA
