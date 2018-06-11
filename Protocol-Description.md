@@ -15,13 +15,13 @@ All lines MUST be terminated with a single `CR` character.
 
         ERR [reason]
 
-  This reply MUST be sent when the server does not understand the command at all, for instance when an unsupported command is sent. If `reason` is not specified, it is assumed to be *Unsupported command*.
+  This reply MUST be sent when the server does not understand the command at all, for instance when an unsupported command is sent. The `reason` is optional and, if not specified, it is assumed to be *Unsupported command*.
 
 * Successful command reply:
 
         <command> OK [args]
 
-  This reply MUST be sent when the server has evaluated a command correctly.
+  This reply MUST be sent when the server has evaluated a command correctly. Arguments are optional and dependent on the specific command that was evaluated.
 
 * Failed command reply:
 
@@ -44,17 +44,6 @@ Request node information, i.e.: name and transducer list. This command can also 
 
 A list of transducers follows the protocol version. For every transducer, its name, type and stereotype are reported, following by an optional description. `name` is an alphanumeric string composed of two characters, case-insensitive. `type` is either `S` for sensors or `A` for actuators. `stereotype` follows the same rules as `name`. `description` is optional and can contain spaces. None of these fields can contain the pipe character `|`, which is used to separate data for different transducers.
 
-#### QRY 
-Request details of a specific transducer.
-* Request: `QRY <transducer_name>`
-* Reply: `QRY <name>|<type>|<stereotype>|<description>|<version>`
-* Example:
-
-        <-- QRY OT
-        --> QRY OT|S|WD|Outdoor Temperature|20160125
-
-This command is **deprecated** and will not be supported in future releases. See `HLO` for a description of fields. `version` is the transducer version, which will be no longer supported in the future.
-
 #### REA
 Read a transducer.
 * Request: `REA <transducer_name>`
@@ -65,23 +54,23 @@ Read a transducer.
         --> REA OK T:11.00 H:40.00
 
         <-- REA TT
-        --> REA ERR No such transducer: TT
+        --> REA ERR No such transducer
 
-Data reported in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the transducer conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
+Data reported in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the transducer conforms to, which is reported in the reply to the `HLO` command.
 
 #### WRI
 Write to an actuator. Sensors cannot be written to.
 * Request: `WRI <actuator_name> <data>`
-* Reply: `WRI (OK|ERR [reason])`
+* Reply: `WRI (OK [data]|ERR [reason])`
 * Examples:
 
         <-- WRI RH ON
-        --> WRI OK
+        --> WRI OK ON
 
         <-- WRI RB OFF
-        --> WRI ERR No such actuator: RB
+        --> WRI ERR No such actuator
 
-Data provided in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the actuator conforms to, which is reported in the reply to the `HLO`/`QRY` commands.
+In case of a positive reply, data representing the new actuator state MAY be included in the reply, to save the client from issuing a read. If present, data provided in the reply MUST be formatted according to the [[stereotype|Stereotypes]] the actuator conforms to, which is reported in the reply to the `HLO` command.
 
 #### CFG
 Configure a setting on a transducer.
@@ -109,6 +98,13 @@ Delete a Notification Request.
         <-- NDL OT CHA
         --> NDL OK
 
+This command also supports a special form:
+
+        <-- NDL ALL
+        --> NDL OK
+
+This deletes all notification requests that were issued from the client sending the command. Useful on application close, for instance.
+
 #### NCL
 Clear all notification requests.
 * Request: `NCL`
@@ -116,6 +112,8 @@ Clear all notification requests.
 
         <-- NCL
         --> NCL OK
+
+This deletes all notification requests that were issued from all clients. It is a sort of emergency command, not meant to be used in ordinary functioning.
 
 ### Server -> Client
 #### NOT
